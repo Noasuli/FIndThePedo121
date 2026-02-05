@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reveal Loop avec feu d'artifice</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex; justify-content: center; align-items: center;
+      background: linear-gradient(135deg, #0b0000, #3b0000);
+      color: #fff;
+      flex-direction: column;
+    }
+    .card {
+      background: rgba(0,0,0,0.6);
+      padding: 30px 40px;
+      border-radius: 18px;
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+      border: 1px solid rgba(255,0,0,0.25);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+      margin-bottom: 20px;
+    }
+    button {
+      background: linear-gradient(135deg, #8b0000, #ff0000);
+      border: none; border-radius: 999px; padding: 14px 28px;
+      font-size: 16px; font-weight: 700; color: #fff;
+      cursor: pointer; box-shadow: 0 10px 25px rgba(255,0,0,0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 35px rgba(255,0,0,0.7);
+    }
+    img {
+      margin-top: 25px;
+      max-width: 100%;
+      border-radius: 14px;
+      display: none;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.9);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    img.show {
+      display: block;
+      opacity: 1;
+      transform: scale(1);
+    }
+    .name {
+      margin-top: 15px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #ff0000;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      display: none;
+      text-shadow: 0 0 12px rgba(255,0,0,0.8);
+    }
+    .name.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+  .fireworks {
+  font-size: 24px;
+  font-weight: 900;
+  color: white; /* <-- ici */
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px white,
+    0 0 20px white,
+    0 0 30px white;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  margin-top: 15px;
+  user-select: none;
+}
+    .fireworks.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <button onclick="nextImage()">Reveal</button>
+    <img id="myImage" alt="Image" />
+    <div id="name" class="name">HAMMY THE PEDO</div>
+  </div>
+  <div id="fireworks" class="fireworks">🎆 Surprise! You're An Idiotic Pedophile! 🎆</div>
+
+  <script>
+    let clickIndex = 0;
+    const images = [
+      "imagesForClick/IMG_5468.png",
+      "imagesForClick/Screenshot_20260205_142019_Discord.jpg",
+      "imagesForClick/Screenshot_20260205_153953_Discord.jpg",
+  
+    ];
+
+    function nextImage() {
+      const img = document.getElementById("myImage");
+      const name = document.getElementById("name");
+      const fireworks = document.getElementById("fireworks");
+
+      // Reset fireworks display
+      fireworks.classList.remove("show");
+
+    
+
+      // Set image src and show image + name
+      img.src = images[clickIndex];
+      img.classList.add("show");
+      name.classList.add("show");
+
+      // Show fireworks only when cycle is back to first image
+      if (clickIndex === images.length - 1) {
+        setTimeout(() => {
+          fireworks.classList.add("show");
+        }, 700);
+      }
+
+      clickIndex = (clickIndex + 1) % images.length;
+      console.log("Chargement image :", images[clickIndex]);
+    }
+  </script>
+</body>
+</html>
